@@ -16,50 +16,34 @@ mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());
 #endif
 
 void solve() {
-    int q;
-    cin >> q;
+    int n, k;
+    cin >>n >> k;
 
-    unordered_map<int, int> mp;
+    vector<int> a(n);
+    for(int i =0; i < n; i++){
+        cin >> a[i];
+    }
+
+    unordered_map<int, int> freq;
+    freq.reserve(2*n);
 
     int ans = 0;
+    int sn = 0;
+    for(int j = 0; j < n; j++){
 
-    while(q--){
-        string t;
-        cin >> t;
-
-        if(t == "vote"){
-            int m;
-            cin >> m;
-            mp[m]++;
-        } else if(t == "withdraw"){
-            int m;
-            cin >> m;
-
-            auto it = mp.find(m);
-            if(it != mp.end()){
-                if(--it->second == 0) mp.erase(it); // mp[m]--;
+        if(k == 0){
+            if(a[j] ==0){
+                ans += sn;
             }
-
-        } else if(t == "check"){
-            int m;
-            cin >> m;
-            auto it = mp.find(m);
-            cout << (it == mp.end() ? 0 : it->second) << nl;
-        } else if(t == "active"){
-            cout << mp.size() << nl;
+        } else if(a[j] % k == 0){
+            ans += freq[a[j]/k];
         }
-    }
 
-    int x = 1;
-    int cnt = 0;
+        freq[a[j]]++;
+        sn++;
+    }   
 
-    for(auto &[id, c]: mp){
-        if(c > cnt || (c == cnt && id < x)){
-            cnt = c;
-            x = id;
-        }
-    }
-    cout << "movie for tonight is " << x << nl;
+    cout << ans << nl;
 }
 
 signed main() {
