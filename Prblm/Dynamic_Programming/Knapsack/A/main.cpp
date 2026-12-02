@@ -44,7 +44,7 @@ void solve()
     for (int i = 0; i < n; i++)
         cin >> cost[i];
 
-    vector<vector<int>> dp(n + 1, vector<int>(w + 1));
+    vector<vector<int>> dp(2, vector<int>(w + 1));
 
     
     for (int idx = n; idx >= 0; idx--)
@@ -52,21 +52,21 @@ void solve()
         for (int currWt = w; currWt >= 0; currWt--)
         {
             if (idx == n){
-                dp[idx][currWt] = 0;
+                dp[idx%2][currWt] = 0;
                 continue;
             }
 
             // not take
-            int ans1 = dp[idx+1][currWt];
+            int ans1 = dp[(idx+1)%2][currWt];
 
             // take
             int ans2 = 0;
             if (currWt + wt[idx] <= w)
             {
-                ans2 = cost[idx] + dp[idx+1][currWt+wt[idx]];
+                ans2 = cost[idx] + dp[(idx+1)%2][currWt+wt[idx]];
             }
 
-            dp[idx][currWt] = max(ans1, ans2);
+            dp[idx%2][currWt] = max(ans1, ans2);
         }
     }
     cout << dp[0][0];
