@@ -1,174 +1,176 @@
-import { useState } from 'react';
-
-interface Plan {
-  id: string;
-  name: string;
-  priceMonthly: number;
-  priceAnnual: number;
-  description: string;
-  features: string[];
-  popular?: boolean;
-  buttonText: string;
-}
-
-const plans: Plan[] = [
-  {
-    id: 'starter',
-    name: 'Starter',
-    priceMonthly: 15,
-    priceAnnual: 12,
-    description: 'Perfect for individuals and side-projects getting started.',
-    features: [
-      'Up to 3 projects',
-      'Basic analytics & reporting',
-      'Community support',
-      '1GB Cloud Storage',
-      'Standard security'
-    ],
-    buttonText: 'Start Free Trial'
-  },
-  {
-    id: 'pro',
-    name: 'Professional',
-    priceMonthly: 49,
-    priceAnnual: 39,
-    description: 'Best for growing teams and scaling businesses.',
-    features: [
-      'Unlimited projects',
-      'Advanced real-time analytics',
-      'Priority 24/7 support',
-      '50GB Cloud Storage',
-      'Custom domains & SSL',
-      'Team collaboration tools'
-    ],
-    popular: true,
-    buttonText: 'Get Started Pro'
-  },
-  {
-    id: 'enterprise',
-    name: 'Enterprise',
-    priceMonthly: 129,
-    priceAnnual: 99,
-    description: 'Maximum power, dedicated support, and enterprise security.',
-    features: [
-      'Everything in Professional',
-      'Dedicated Account Manager',
-      'Custom SLA & uptime guarantee',
-      'Unlimited Cloud Storage',
-      'Advanced Audit Logs & SSO',
-      'Custom integrations'
-    ],
-    buttonText: 'Contact Sales'
-  }
-];
+import { useState, type FormEvent } from 'react';
 
 export function App() {
-  const [isAnnual, setIsAnnual] = useState(false);
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  const handleSelectPlan = (plan: Plan) => {
-    setSelectedPlan(plan.id);
-    setSuccessMessage(`You selected the ${plan.name} plan (${isAnnual ? 'Annual' : 'Monthly'} billing)! 🎉`);
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!username || !password) return;
+    setLoading(true);
     setTimeout(() => {
-      setSuccessMessage(null);
-    }, 5000);
+      setLoading(false);
+      setSuccess(true);
+    }, 800);
+  };
+
+  const handleGetStarted = (planName: string) => {
+    setSelectedPlan(planName);
+    const pricingSection = document.getElementById('pricing');
+    if (pricingSection) {
+      pricingSection.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
-    <main className="pricing-page">
-      <header className="pricing-header">
-        <span className="badge">Flexible Pricing</span>
-        <h1>Choose the right plan for your team</h1>
-        <p className="subtitle">
-          Simple, transparent pricing. No hidden fees. Upgrade, downgrade, or cancel anytime.
-        </p>
+    <div className="page-wrapper">
+      <main className="main-container">
+        <div className="login-card">
+          <header className="login-header">
+            <h1>Make tool to gemini</h1>
+            <p className="subtitle">or son of lovable</p>
+          </header>
 
-        <div className="billing-toggle-container">
-          <span className={!isAnnual ? 'active-label' : ''}>Monthly</span>
-          <button
-            type="button"
-            className={`toggle-switch ${isAnnual ? 'annual' : 'monthly'}`}
-            onClick={() => setIsAnnual(!isAnnual)}
-            aria-label="Toggle annual or monthly billing"
-          >
-            <div className="toggle-thumb" />
-          </button>
-          <span className={isAnnual ? 'active-label' : ''}>
-            Annual <span className="discount-badge">Save 20%</span>
-          </span>
-        </div>
-      </header>
-
-      {successMessage && (
-        <div className="success-banner" role="status">
-          {successMessage}
-        </div>
-      )}
-
-      <div className="pricing-grid">
-        {plans.map((plan) => {
-          const price = isAnnual ? plan.priceAnnual : plan.priceMonthly;
-          const isSelected = selectedPlan === plan.id;
-
-          return (
-            <div
-              key={plan.id}
-              className={`pricing-card ${plan.popular ? 'popular' : ''} ${
-                isSelected ? 'selected' : ''
-              }`}
-            >
-              {plan.popular && <div className="popular-badge">Most Popular</div>}
-              <div className="card-top">
-                <h3>{plan.name}</h3>
-                <p className="plan-desc">{plan.description}</p>
-                <div className="price-tag">
-                  <span className="currency">$</span>
-                  <span className="amount">{price}</span>
-                  <span className="period">/mo</span>
+          {success ? (
+            <div className="success-banner" role="status">
+              <span>Successfully logged in! 🎉</span>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="login-form">
+              <div className="input-group">
+                <label htmlFor="username">Username</label>
+                <div className="input-wrapper">
+                  <input
+                    id="username"
+                    type="text"
+                    placeholder="Enter username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    required
+                  />
                 </div>
-                {isAnnual && (
-                  <p className="billed-annually">Billed ${price * 12} annually</p>
-                )}
               </div>
 
-              <div className="card-features">
-                <p className="features-title">What's included:</p>
-                <ul>
-                  {plan.features.map((feature, idx) => (
-                    <li key={idx}>
-                      <svg
-                        className="check-icon"
-                        viewBox="0 0 24 24"
-                        width="16"
-                        height="16"
-                        stroke="currentColor"
-                        strokeWidth="3"
-                        fill="none"
-                      >
-                        <polyline points="20 6 9 17 4 12" />
+              <div className="input-group">
+                <label htmlFor="password">Password</label>
+                <div className="input-wrapper has-right-icon">
+                  <input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder="Enter password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="toggle-password-btn"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? (
+                      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                        <line x1="1" y1="1" x2="23" y2="23" />
                       </svg>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
               </div>
 
-              <button
-                type="button"
-                className={`plan-button ${plan.popular ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => handleSelectPlan(plan)}
+              <button type="submit" className="submit-btn" disabled={loading}>
+                {loading ? 'Signing in...' : 'Sign In'}
+              </button>
+            </form>
+          )}
+        </div>
+
+        <section id="pricing" className="pricing-section">
+          <div className="pricing-header">
+            <h2>Simple, Transparent Pricing</h2>
+            <p>Choose the perfect plan for your needs. Upgrade or downgrade at any time.</p>
+            {selectedPlan && (
+              <div className="plan-alert" role="status">
+                Selected plan: <strong>{selectedPlan}</strong>! Redirecting to checkout...
+              </div>
+            )}
+          </div>
+
+          <div className="pricing-grid">
+            <div className="pricing-card">
+              <div className="plan-name">Free</div>
+              <div className="plan-price">
+                <span className="currency">$</span>0<span className="period">/month</span>
+              </div>
+              <p className="plan-description">Essential features for individuals getting started with tool generation.</p>
+              <ul className="plan-features">
+                <li>Up to 3 projects</li>
+                <li>Basic AI tool generation</li>
+                <li>Community support</li>
+              </ul>
+              <button 
+                type="button" 
+                className="plan-btn"
+                onClick={() => handleGetStarted('Free')}
               >
-                {plan.buttonText}
+                Get started
               </button>
             </div>
-          );
-        })}
-      </div>
 
-      <footer className="pricing-footer">
-        <p>Need a custom plan for a large enterprise? <a href="#contact">Contact our sales team</a></p>
-      </footer>
-    </main>
+            <div className="pricing-card featured">
+              <div className="popular-badge">Most Popular</div>
+              <div className="plan-name">Pro</div>
+              <div className="plan-price">
+                <span className="currency">$</span>19<span className="period">/month</span>
+              </div>
+              <p className="plan-description">Advanced features and faster generation for professional creators.</p>
+              <ul className="plan-features">
+                <li>Unlimited projects</li>
+                <li>Priority AI processing</li>
+                <li>Advanced code export</li>
+                <li>24/7 Priority support</li>
+              </ul>
+              <button 
+                type="button" 
+                className="plan-btn featured-btn"
+                onClick={() => handleGetStarted('Pro')}
+              >
+                Get started
+              </button>
+            </div>
+
+            <div className="pricing-card">
+              <div className="plan-name">Team</div>
+              <div className="plan-price">
+                <span className="currency">$</span>49<span className="period">/month</span>
+              </div>
+              <p className="plan-description">Collaborative workspace and robust controls for growing teams.</p>
+              <ul className="plan-features">
+                <li>Everything in Pro</li>
+                <li>Team collaboration (up to 5 seats)</li>
+                <li>Shared component library</li>
+                <li>Dedicated account manager</li>
+              </ul>
+              <button 
+                type="button" 
+                className="plan-btn"
+                onClick={() => handleGetStarted('Team')}
+              >
+                Get started
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }

@@ -41,5 +41,4 @@ export async function generateWithGemini(prompt: string, systemPrompt: string): 
     contents.push({ role: "user", parts });
   }
 
-  throw new Error("Gemini reached the file tool round limit.");
 }

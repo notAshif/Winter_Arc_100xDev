@@ -26,25 +26,23 @@ const systemPrompt = [
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
 
-async function getProjectSnapshot(): Promise<ProjectSnapshot> {
-  const files = await listProjectFiles();
-
-  return {
-    summary: "Editable React project",
-    messageHistory: [...messageHistory],
-    files,
-    updatedAt: new Date().toISOString(),
-    previewUrl,
-  };
-}
-
 app.get("/api/health", (_request, response) => {
   response.json({ ok: true });
 });
 
 app.get("/api/project", async (_request, response) => {
   try {
-    return response.json(await getProjectSnapshot());
+    const files = await listProjectFiles();
+
+    const snapshot: ProjectSnapshot = {
+      summary: "Editable React project",
+      messageHistory: [...messageHistory],
+      files,
+      updatedAt: new Date().toISOString(),
+      previewUrl,
+    };
+
+    return response.status(200).json(snapshot);
   } catch (error) {
     console.error("Could not load project files:", error);
     return response.status(500).json({ error: "Could not load project files." });
@@ -82,15 +80,18 @@ app.post("/api/messages", async (request, response) => {
       content: assistantReply,
       createdAt: new Date().toISOString(),
     });
-
-    return response.json(await getProjectSnapshot());
+    const snapshot: ProjectSnapshot = {
+      summary: "Editable React project",
+      messageHistory: [...messageHistory],
+      files,
+      updatedAt: new Date().toISOString(),
+      previewUrl,
+    };
+    return response.status(200).json(snapshot);
   } catch (error) {
-    if (error instanceof ApiError && error.status === 429) {
-      return response.status(429).json({ error: "Gemini quota exceeded. Try again after your quota resets." });
-    }
 
-    console.error("Could not complete the project update:", error);
-    return response.status(500).json({ error: "Could not complete the project update." });
+    return response.status(500).json({ error: "Internal server error" });
+
   } finally {
     updatingProject = false;
   }
