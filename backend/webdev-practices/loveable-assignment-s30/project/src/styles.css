@@ -34,16 +34,16 @@ body {
   justify-content: center;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  padding: 24px 16px;
+  padding: 40px 16px;
 }
 
 .main-wrapper {
   width: 100%;
-  max-width: 1080px;
+  max-width: 900px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 40px;
+  gap: 48px;
 }
 
 .login-container {
@@ -206,7 +206,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
 }
 
 .pricing-header {
@@ -214,7 +214,7 @@ body {
 }
 
 .pricing-header h2 {
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 800;
   color: #ffffff;
   margin-bottom: 8px;
@@ -222,7 +222,7 @@ body {
 
 .pricing-header p {
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .pricing-grid {
@@ -232,9 +232,13 @@ body {
   width: 100%;
 }
 
+.pricing-grid-two {
+  max-width: 760px;
+}
+
 @media (min-width: 768px) {
-  .pricing-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .pricing-grid-two {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -244,7 +248,7 @@ body {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--card-border);
   border-radius: 20px;
-  padding: 32px 24px;
+  padding: 36px 28px;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -288,7 +292,7 @@ body {
 }
 
 .plan-price {
-  font-size: 2.25rem;
+  font-size: 2.5rem;
   font-weight: 800;
   color: #ffffff;
   margin-bottom: 16px;
@@ -304,7 +308,7 @@ body {
 }
 
 .plan-description {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
   margin-bottom: 24px;
   flex-grow: 1;
@@ -316,7 +320,7 @@ body {
   color: var(--accent);
   font-weight: 600;
   font-size: 0.95rem;
-  padding: 12px 20px;
+  padding: 14px 20px;
   border-radius: 12px;
   border: 1px solid rgba(56, 189, 248, 0.3);
   cursor: pointer;

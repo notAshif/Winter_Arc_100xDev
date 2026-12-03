@@ -18,19 +18,16 @@ export function App() {
     }, 800);
   };
 
-  const handleGetStarted = (planName: string) => {
+  const handleSelectPlan = (planName: string) => {
     setSelectedPlan(planName);
-    const pricingSection = document.getElementById('pricing');
-    if (pricingSection) {
-      pricingSection.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   return (
-    <div className="page-wrapper">
-      <main className="main-container">
+    <div className="main-wrapper">
+      <div className="login-container">
         <div className="login-card">
           <header className="login-header">
+            <span className="badge">AI Studio</span>
             <h1>Make tool to gemini</h1>
             <p className="subtitle">or son of lovable</p>
           </header>
@@ -93,84 +90,84 @@ export function App() {
             </form>
           )}
         </div>
+      </div>
 
-        <section id="pricing" className="pricing-section">
-          <div className="pricing-header">
-            <h2>Simple, Transparent Pricing</h2>
-            <p>Choose the perfect plan for your needs. Upgrade or downgrade at any time.</p>
-            {selectedPlan && (
-              <div className="plan-alert" role="status">
-                Selected plan: <strong>{selectedPlan}</strong>! Redirecting to checkout...
-              </div>
-            )}
+      <section id="pricing" className="pricing-section">
+        <div className="pricing-header">
+          <h2>Simple, Transparent Pricing</h2>
+          <p>Choose the plan that fits your creative workflow.</p>
+          {selectedPlan && (
+            <div className="success-banner" style={{ marginTop: '16px', display: 'inline-block' }} role="status">
+              <span>Selected <strong>{selectedPlan}</strong> Plan! 🎉 Redirecting to checkout...</span>
+            </div>
+          )}
+        </div>
+
+        <div className="pricing-grid pricing-grid-two">
+          <div className="pricing-card">
+            <div className="plan-name">Starter Plan</div>
+            <div className="plan-price">
+              <span className="currency">$</span>15<span className="period">/month</span>
+            </div>
+            <p className="plan-description">Essential AI generation tools and code exports for individual developers and hobbyists.</p>
+            <ul className="plan-features" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Up to 10 AI tools / month
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Standard Gemini models
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Community support
+              </li>
+            </ul>
+            <button 
+              type="button" 
+              className="plan-btn"
+              onClick={() => handleSelectPlan('Starter')}
+            >
+              Choose Starter
+            </button>
           </div>
 
-          <div className="pricing-grid">
-            <div className="pricing-card">
-              <div className="plan-name">Free</div>
-              <div className="plan-price">
-                <span className="currency">$</span>0<span className="period">/month</span>
-              </div>
-              <p className="plan-description">Essential features for individuals getting started with tool generation.</p>
-              <ul className="plan-features">
-                <li>Up to 3 projects</li>
-                <li>Basic AI tool generation</li>
-                <li>Community support</li>
-              </ul>
-              <button 
-                type="button" 
-                className="plan-btn"
-                onClick={() => handleGetStarted('Free')}
-              >
-                Get started
-              </button>
+          <div className="pricing-card featured">
+            <div className="popular-badge">Most Popular</div>
+            <div className="plan-name">Pro Plan</div>
+            <div className="plan-price">
+              <span className="currency">$</span>39<span className="period">/month</span>
             </div>
-
-            <div className="pricing-card featured">
-              <div className="popular-badge">Most Popular</div>
-              <div className="plan-name">Pro</div>
-              <div className="plan-price">
-                <span className="currency">$</span>19<span className="period">/month</span>
-              </div>
-              <p className="plan-description">Advanced features and faster generation for professional creators.</p>
-              <ul className="plan-features">
-                <li>Unlimited projects</li>
-                <li>Priority AI processing</li>
-                <li>Advanced code export</li>
-                <li>24/7 Priority support</li>
-              </ul>
-              <button 
-                type="button" 
-                className="plan-btn featured-btn"
-                onClick={() => handleGetStarted('Pro')}
-              >
-                Get started
-              </button>
-            </div>
-
-            <div className="pricing-card">
-              <div className="plan-name">Team</div>
-              <div className="plan-price">
-                <span className="currency">$</span>49<span className="period">/month</span>
-              </div>
-              <p className="plan-description">Collaborative workspace and robust controls for growing teams.</p>
-              <ul className="plan-features">
-                <li>Everything in Pro</li>
-                <li>Team collaboration (up to 5 seats)</li>
-                <li>Shared component library</li>
-                <li>Dedicated account manager</li>
-              </ul>
-              <button 
-                type="button" 
-                className="plan-btn"
-                onClick={() => handleGetStarted('Team')}
-              >
-                Get started
-              </button>
-            </div>
+            <p className="plan-description">Unlimited high-speed AI app generation, advanced models, and priority generation for pros.</p>
+            <ul className="plan-features" style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Unlimited AI tool generation
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Advanced Gemini Ultra & Lovable-tier models
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Instant one-click deployment & export
+              </li>
+              <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
+                24/7 Priority support
+              </li>
+            </ul>
+            <button 
+              type="button" 
+              className="plan-btn featured-btn"
+              onClick={() => handleSelectPlan('Pro')}
+            >
+              Choose Pro
+            </button>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
     </div>
   );
 }

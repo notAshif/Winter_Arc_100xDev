@@ -15,13 +15,7 @@ const previewUrl = process.env.PROJECT_PREVIEW_URL ?? "http://localhost:5174";
 const messageHistory: Message[] = [];
 let updatingProject = false;
 
-const systemPrompt = [
-  "Use the conversation to understand the latest request for the React app in project/.",
-  "Read the relevant files with the file tools before editing. Use paths relative to project/.",
-  "Edit only the files needed. Prefer src/App.tsx and src/styles.css for page changes.",
-  "When writing a file, send its complete contents and use existing dependencies.",
-  "Briefly report what changed or what prevented the edit.",
-].join("\n");
+const systemPrompt = "You help update a small React app.Use tools to read and write files in the project folder."
 
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
@@ -69,12 +63,9 @@ app.post("/api/messages", async (request, response) => {
     });
 
     const files = await listProjectFiles();
-    const prompt = [
-      `Project files: ${JSON.stringify(files.map((file) => file.path))}`,
-      `Conversation: ${JSON.stringify(messageHistory)}`,
-    ].join("\n");
+ 
+    const assistantReply = await generateWithGemini(message, messageHistory, systemPrompt);
 
-    const assistantReply = await generateWithGemini(prompt, systemPrompt);
     messageHistory.push({
       role: "assistant",
       content: assistantReply,
